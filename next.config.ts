@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /**
  * /alkhoor is a client hand-off link, not a page: it sends the visitor
- * straight to one PDF (the print files), and the PDF downloads instead of
+ * straight to one PDF (the current design), and the PDF downloads instead of
  * opening in a tab. It is a PDF and not a zip on purpose: Chromium browsers
  * hold a zip from a first visit as an unconfirmed download.
  * Config redirects run before proxy.ts, so the locale redirect never sees
@@ -10,7 +10,7 @@ import type { NextConfig } from "next";
  * deploy answered /alkhoor with a permanent redirect to /en/alkhoor and a
  * browser can still hold that answer.
  */
-const ALKHOOR_FILE = "/alkhoor/Marafi-Al-Khor-Hoarding-Print-Files.pdf";
+const ALKHOOR_FILE = "/alkhoor/Marafi-Al-Khor-Hoarding-Design.pdf";
 
 const nextConfig: NextConfig = {
   images: {
@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
       {
         source: ALKHOOR_FILE,
         headers: [
-          { key: "Content-Disposition", value: 'attachment; filename="Marafi-Al-Khor-Hoarding-Print-Files.pdf"' },
+          { key: "Content-Disposition", value: 'attachment; filename="Marafi-Al-Khor-Hoarding-Design.pdf"' },
           // A client file, not site content: keep it out of search results.
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
